@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow | Student Productivity Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Learn Learn Learn</p>
+          <h1>StudyFlow</h1>
+          <p class="hero-text">
+            A student productivity dashboard for managing assignments, focus
+            sessions, and quick notes in one clean place.
+          </p>
+          <div class="hero-actions">
+            <a href="#planner" class="btn btn-primary">Open Dashboard</a>
+            <button id="seedButton" class="btn btn-secondary">
+              Load Demo Data
+            </button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="floating-card">
+            <span>Weekly Streak</span>
+            <strong id="heroStreak">4 Days</strong>
+          </div>
+          <div class="floating-card accent">
+            <span>Tasks Completed</span>
+            <strong id="heroCompleted">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main id="planner" class="dashboard">
+        <section class="panel panel-form">
+          <div class="panel-heading">
+            <h2>Add New Task</h2>
+            <p>Track assignments, coding goals, or exam prep.</p>
+          </div>
+          <form id="taskForm" class="task-form">
+            <label>
+              Task Title
+              <input id="title" name="title" type="text" required />
+            </label>
+            <label>
+              Category
+              <select id="category" name="category">
+                <option value="Assignment">Assignment</option>
+                <option value="Coding">Coding</option>
+                <option value="Exam Prep">Exam Prep</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+            <label>
+              Priority
+              <select id="priority" name="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <label>
+              Deadline
+              <input id="deadline" name="deadline" type="date" required />
+            </label>
+            <label class="form-span">
+              Short Description
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="What needs to be done?"
+              ></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Save Task</button>
+          </form>
+        </section>
+
+        <section class="stats-grid">
+          <article class="panel stat-card">
+            <p>Total Tasks</p>
+            <h3 id="totalTasks">0</h3>
+          </article>
+          <article class="panel stat-card">
+            <p>Completed</p>
+            <h3 id="completedTasks">0</h3>
+          </article>
+          <article class="panel stat-card">
+            <p>Due Soon</p>
+            <h3 id="dueSoonTasks">0</h3>
+          </article>
+          <article class="panel stat-card">
+            <p>Focus Minutes</p>
+            <h3 id="focusMinutes">0</h3>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Task Board</h2>
+                <p>Search and filter your work.</p>
+              </div>
+              <button id="exportButton" class="btn btn-secondary">
+                Export JSON
+              </button>
+            </div>
+
+            <div class="toolbar">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search tasks..."
+              />
+              <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <select id="priorityFilter">
+                <option value="All">All Priority</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+          </article>
+
+          <div class="side-stack">
+            <article class="panel timer-panel">
+              <div class="panel-heading">
+                <h2>Focus Timer</h2>
+                <p>Use a 25-minute Pomodoro session.</p>
+              </div>
+              <div class="timer-circle">
+                <span id="timerDisplay">25:00</span>
+              </div>
+              <div class="timer-actions">
+                <button id="startTimer" class="btn btn-primary">Start</button>
+                <button id="resetTimer" class="btn btn-secondary">Reset</button>
+              </div>
+            </article>
+
+            <article class="panel notes-panel">
+              <div class="panel-heading">
+                <h2>Quick Notes</h2>
+                <p>Ideas, reminders, or interview prep points.</p>
+              </div>
+              <textarea
+                id="notesArea"
+                rows="10"
+                placeholder="Write your notes here..."
+              ></textarea>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-card-top">
+          <div>
+            <h3 class="task-title"></h3>
+            <p class="task-meta"></p>
+          </div>
+          <span class="task-priority"></span>
+        </div>
+        <p class="task-description"></p>
+        <div class="task-actions">
+          <button class="complete-btn btn btn-primary" type="button"></button>
+          <button class="delete-btn btn btn-danger" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

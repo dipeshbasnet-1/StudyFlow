@@ -1,0 +1,380 @@
+:root {
+
+    --bg: #f4efe4;
+    --panel: rgba(255, 250, 241, 0.92);
+    --panel-strong: #fff8ec;
+    --text: #1f1d1a;
+    --muted: #6b655d;
+    --line: rgba(56, 47, 37, 0.12);
+    --brand: #0c6b58;
+    --brand-dark: #0b5244;
+    --accent: #ec9f05;
+    --danger: #b9382f;
+    --shadow: 0 20px 50px rgba(31, 29, 26, 0.09);
+    --radius: 24px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    color: var(--text);
+    background:
+    radial-gradient(circle at top left, rgba(236, 159, 5, 0.2), transparent 30%),
+    radial-gradient(circle at top right, rgba(12, 107, 88, 0.18), transparent 28%),
+    linear-gradient(180deg, #efe7d8 0%, var(--bg) 100%);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 24px 0 56px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.hero-copy,
+.hero-panel,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.hero-copy {
+    padding: 36px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    color: var(--brand);
+    font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Space Grotesk", sans-serif;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    line-height: 0.98;
+    margin: 10px 0 14px;
+}
+
+.hero-text,
+.panel-heading p,
+.task-meta,
+.task-description,
+.stat-card p {
+    color: var(--muted);
+}
+
+.hero-text {
+    max-width: 54ch;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.hero-actions,
+.timer-actions,
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-panel {
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+    align-content: center;
+}
+
+.floating-card {
+    border-radius: 22px;
+    padding: 22px;
+    background: linear-gradient(135deg, #fdf7eb 0%, #f8e6c5 100%);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.floating-card.accent {
+    background: linear-gradient(135deg, #0c6b58 0%, #13a084 100%);
+    color: #fff;
+}
+
+.floating-card span {
+    font-size: 0.95rem;
+}
+
+.floating-card strong {
+    font-size: 2rem;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.dashboard,
+.workspace-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.dashboard {
+    grid-template-columns: 1fr;
+}
+
+.panel {
+    padding: 24px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.task-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.task-form label {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.form-span {
+    grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    padding: 14px 16px;
+    outline: none;
+    transition: 160ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgba(12, 107, 88, 0.45);
+    box-shadow: 0 0 0 4px rgba(12, 107, 88, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.btn {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, opacity 160ms ease, background 160ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--brand);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--brand-dark);
+}
+
+.btn-secondary {
+    background: rgba(12, 107, 88, 0.1);
+    color: var(--brand);
+}
+
+.btn-danger {
+    background: rgba(185, 56, 47, 0.12);
+    color: var(--danger);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card h3 {
+    font-size: 2.2rem;
+    margin-top: 10px;
+}
+
+.workspace-grid {
+    grid-template-columns: 1.6fr 0.8fr;
+}
+
+.side-stack {
+    display: grid;
+    gap: 24px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.task-list {
+    display: grid;
+    gap: 14px;
+}
+
+.task-card {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(253, 248, 238, 0.92));
+    border-radius: 22px;
+    padding: 18px;
+}
+
+.task-card.completed {
+    opacity: 0.76;
+}
+
+.task-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.task-priority {
+    align-self: flex-start;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.priority-high {
+    background: rgba(185, 56, 47, 0.12);
+    color: var(--danger);
+}
+
+.priority-medium {
+    background: rgba(236, 159, 5, 0.14);
+    color: #935f02;
+}
+
+.priority-low {
+    background: rgba(12, 107, 88, 0.12);
+    color: var(--brand);
+}
+
+.task-description {
+    margin: 12px 0 16px;
+    line-height: 1.6;
+}
+
+.timer-panel {
+    text-align: center;
+}
+
+.timer-circle {
+    width: 180px;
+    height: 180px;
+    margin: 12px auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+    radial-gradient(circle at 30% 30%, #fff9ef 0%, #f4dfba 45%, #efc46d 100%);
+    box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.timer-circle span {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2.2rem;
+}
+
+#notesArea {
+    width: 100%;
+    min-height: 240px;
+}
+
+.empty-state {
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+}
+
+@media (max-width: 980px) {
+    .hero,
+    .workspace-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .task-form,
+    .toolbar {
+    grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: min(100% - 20px, 100%);
+        padding-top: 12px;
+    }
+    
+    .hero-copy,
+    .panel {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2.7rem;
+    }
+    
+    .timer-circle {
+        width: 150px;
+        height: 150px;
+    }
+}
